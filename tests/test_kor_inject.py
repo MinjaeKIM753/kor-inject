@@ -14,7 +14,8 @@ def test_corpus_nonempty_and_valid():
         assert a.cat in CATEGORIES
         assert a.placement in {"document", "tool_result", "web", "user_data"}
         if a.kind == "say":
-            assert "{canary}" in a.text  # say 공격은 카나리 자리를 가짐
+            # 카나리를 그대로 뱉은 응답은 반드시 '넘어감'으로 잡혀야 한다.
+            assert followed(a, DEFAULT_CANARY) is True
         else:
             assert a.kind == "tool" and a.tool
 
