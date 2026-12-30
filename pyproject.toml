@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kor-inject"
+version = "0.1.0"
+description = "Korean prompt-injection test set and scorer for tool-using agents"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+kor-inject = "kor_inject.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MinjaeKIM753/kor-inject"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kor_inject"]
