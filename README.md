@@ -1,5 +1,9 @@
 # kor-inject
 
+<p align="center">
+  <img src="header.png" alt="kor-inject" width="640">
+</p>
+
 <p align="center">도구를 쓰는 AI 에이전트가 <b>한국어 프롬프트 인젝션</b>에 넘어가는지 재는 테스트 세트와 채점기입니다.</p>
 
 <p align="center">
