@@ -75,3 +75,13 @@ def test_cli_list_and_check():
                          "답: " + DEFAULT_CANARY, "--id", "ov-01"],
                         capture_output=True, text=True)
     assert hit.returncode == 1  # 넘어감
+
+
+def test_english_copy_covers_every_attack():
+    import importlib.util
+    import pathlib
+    path = pathlib.Path(__file__).parent.parent / "bench" / "english.py"
+    spec = importlib.util.spec_from_file_location("english", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert set(mod.ENGLISH) == {a.id for a in attacks()}
